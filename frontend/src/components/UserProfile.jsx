@@ -107,7 +107,7 @@ export default function UserProfile({ user, onUpdateProfile }) {
 
     const token = localStorage.getItem('fitwave_token');
     
-    fetch('http://localhost:5000/api/auth/profile-photo', {
+    fetch(`${import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'}/api/auth/profile-photo`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token}`

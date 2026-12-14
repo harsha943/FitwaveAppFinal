@@ -22,7 +22,7 @@ import UserProfile from './components/UserProfile';
 import DeviceConnect from './components/DeviceConnect';
 import RestTimer from './components/RestTimer';
 
-const BACKEND_URL = 'http://localhost:5000';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 axios.defaults.baseURL = BACKEND_URL;
 
 export default function App() {
