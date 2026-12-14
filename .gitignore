@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables - DO NOT COMMIT
+backend/.env
+**/.env
+!**/.env.example
+
+# Build outputs
+frontend/dist/
+mobile/android/app/build/
+mobile/android/.gradle/
+mobile/.expo/
+mobile/android/app/.cxx/
+
+# Large MediaPipe binary files
+frontend/public/mediapipe/pose/*.tflite
+frontend/public/mediapipe/pose/*.wasm
+frontend/public/mediapipe/pose/*.data
+frontend/public/mediapipe/pose/*.binarypb
+
+# Uploaded files
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
