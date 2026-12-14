@@ -104,6 +104,12 @@ export default function App() {
   useEffect(() => {
     if (!token) return;
 
+    // Always reset data before loading for the new user
+    setHealthData({ steps: 0, caloriesBurned: 0, waterIntake: 0, heartRate: 0, sleepHours: 0, spo2: 0, recoveryScore: 0 });
+    setWorkouts([]);
+    setDietData({ meals: [] });
+    setChatMessages([]);
+
     const loadData = async () => {
       try {
         const [profileRes, healthRes, workoutsRes, dietRes, chatRes] = await Promise.all([
