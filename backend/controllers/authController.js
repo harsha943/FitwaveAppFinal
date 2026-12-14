@@ -223,9 +223,57 @@ export const login = async (req, res) => {
   }
 };
 
-// 4. Legacy register endpoint (fallback)
+// 4. Legacy register endpoint (direct registration without OTP)
 export const register = async (req, res) => {
-  return verifyOtpAndRegister(req, res);
+  try {
+    const { name, email, password } = req.body;
+
+    if (!name || !email || !password) {
+      return res.status(400).json({ success: false, message: 'Name, email, and password are required' });
+    }
+
+    const normalizedEmail = email.toLowerCase().trim();
+
+    const existingUser = await User.findOne({ email: normalizedEmail });
+    if (existingUser) {
+      return res.status(400).json({ success: false, message: 'An account with this email already exists' });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = new User({
+      name,
+      email: normalizedEmail,
+      password: hashedPassword,
+    });
+
+    await user.save();
+
+    const token = jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: '30d' });
+
+    res.status(201).json({
+      success: true,
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        age: user.age,
+        gender: user.gender,
+        weight: user.weight,
+        height: user.height,
+        fitnessGoal: user.fitnessGoal,
+        activityLevel: user.activityLevel,
+        dailyStepGoal: user.dailyStepGoal,
+        dailyCalorieGoal: user.dailyCalorieGoal,
+        dailyWaterGoal: user.dailyWaterGoal,
+        avatar: user.avatar
+      }
+    });
+  } catch (error) {
+    console.error('Register Error:', error);
+    res.status(500).json({ success: false, message: 'Server error during registration' });
+  }
 };
 
 // 5. Get User Profile
