@@ -206,6 +206,40 @@ router.put('/workouts/:id', protect, async (req, res) => {
   }
 });
 
+// Submit post-workout feedback
+router.post('/workouts/:id/feedback', protect, async (req, res) => {
+  try {
+    const { rating, difficulty, energyLevel, comment } = req.body;
+
+    if (!rating || rating < 1 || rating > 5) {
+      return res.status(400).json({ success: false, message: 'Rating (1-5) is required' });
+    }
+
+    const workout = await Workout.findOneAndUpdate(
+      { _id: req.params.id, userId: req.userId },
+      {
+        feedback: {
+          rating,
+          difficulty: difficulty || 'just_right',
+          energyLevel: energyLevel || 3,
+          comment: comment || '',
+          submittedAt: new Date()
+        }
+      },
+      { new: true }
+    );
+
+    if (!workout) {
+      return res.status(404).json({ success: false, message: 'Workout not found' });
+    }
+
+    res.status(200).json({ success: true, data: workout });
+  } catch (error) {
+    console.error('Error submitting feedback:', error);
+    res.status(500).json({ success: false, message: 'Server error submitting feedback' });
+  }
+});
+
 // --- EXERCISE LIBRARY ---
 router.get('/exercises', protect, async (req, res) => {
   try {

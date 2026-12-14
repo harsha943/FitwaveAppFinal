@@ -48,6 +48,13 @@ const workoutSchema = new mongoose.Schema({
   exercises: [exerciseSchema],
   notes: {
     type: String
+  },
+  feedback: {
+    rating: { type: Number, min: 1, max: 5, default: null },
+    difficulty: { type: String, enum: ['too_easy', 'just_right', 'challenging', 'too_hard'], default: null },
+    energyLevel: { type: Number, min: 1, max: 5, default: null },
+    comment: { type: String, default: '' },
+    submittedAt: { type: Date, default: null }
   }
 });
 

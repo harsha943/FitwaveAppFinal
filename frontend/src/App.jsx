@@ -192,6 +192,7 @@ export default function App() {
       const response = await axios.post('/api/workouts', routine);
       if (response.data.success) {
         setWorkouts(prev => [response.data.data, ...prev]);
+        return response.data.data;
       }
     } catch (err) {
       console.error('Error saving workout routine:', err);

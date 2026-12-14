@@ -86,7 +86,7 @@ export interface AppContextType {
   login: (newToken: string, newUser: User) => Promise<void>;
   logout: () => Promise<void>;
   updateHealth: (fields: Partial<HealthData>) => Promise<void>;
-  logWorkout: (routine: Partial<Workout>) => Promise<void>;
+  logWorkout: (routine: Partial<Workout>) => Promise<Workout | undefined>;
   updateWorkout: (id: string, fields: Partial<Workout>) => Promise<void>;
   addMeal: (meal: Partial<Meal>) => Promise<void>;
   deleteMeal: (mealId: string) => Promise<void>;
@@ -260,11 +260,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const logWorkout = async (routine: Partial<Workout>) => {
+  const logWorkout = async (routine: Partial<Workout>): Promise<Workout | undefined> => {
     try {
       const response = await axios.post('/api/workouts', routine);
       if (response.data.success) {
         setWorkouts(prev => [response.data.data, ...prev]);
+        return response.data.data;
       }
     } catch (err) {
       console.error('Error logging workout from mobile:', err);
