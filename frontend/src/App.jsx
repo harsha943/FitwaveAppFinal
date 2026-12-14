@@ -61,8 +61,14 @@ export default function App() {
   }
 
   const handleLoginSuccess = (newToken, newUser) => {
+    // Clear previous user's data before setting new session
+    setHealthData({ steps: 0, caloriesBurned: 0, waterIntake: 0, heartRate: 0, sleepHours: 0, spo2: 0, recoveryScore: 0 });
+    setWorkouts([]);
+    setDietData({ meals: [] });
+    setChatMessages([]);
     localStorage.setItem('fitwave_token', newToken);
     localStorage.setItem('fitwave_user', JSON.stringify(newUser));
+    axios.defaults.headers.common['Authorization'] = `Bearer ${newToken}`;
     setToken(newToken);
     setUser(newUser);
     setAuthMode('app');
@@ -72,6 +78,7 @@ export default function App() {
   const handleLogout = () => {
     localStorage.removeItem('fitwave_token');
     localStorage.removeItem('fitwave_user');
+    delete axios.defaults.headers.common['Authorization'];
     setToken(null);
     setUser(null);
     setAuthMode('landing');
@@ -89,6 +96,7 @@ export default function App() {
     setChatMessages([]);
     if (socket) {
       socket.disconnect();
+      setSocket(null);
     }
   };
 
