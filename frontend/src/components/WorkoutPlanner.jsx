@@ -92,10 +92,12 @@ export default function WorkoutPlanner({ user, onLogWorkout, onOpenRestTimer }) 
     });
 
     setSaveSuccess(true);
-    if (result?._id) setSavedWorkoutId(result._id);
+    const workoutId = result?._id || null;
+    if (workoutId) setSavedWorkoutId(workoutId);
 
     // Show feedback modal after short delay
     setTimeout(() => {
+      setSavedWorkoutId(workoutId); // ensure ID is set before modal opens
       setShowFeedback(true);
       setFbRating(0);
       setFbDifficulty('just_right');
@@ -112,6 +114,7 @@ export default function WorkoutPlanner({ user, onLogWorkout, onOpenRestTimer }) 
     setFbSubmitting(true);
     try {
       if (savedWorkoutId) {
+        console.log('[Feedback] Submitting for workout:', savedWorkoutId);
         await axios.post(`/api/workouts/${savedWorkoutId}/feedback`, {
           rating: fbRating,
           difficulty: fbDifficulty,
